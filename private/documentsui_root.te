@@ -1,0 +1,34 @@
+# Copyright (C) 2026 The Lunaris Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Privileged helper that performs filesystem operations for DocumentsUI's
+# "Root (system)" provider. It is started by init as uid 0 and only accepts
+# connections from the DocumentsUI process (verified via SO_PEERCRED/cmdline
+# in addition to the SELinux rules below).
+
+type documentsui_root, domain, coredomain;
+type documentsui_root_exec, exec_type, file_type, system_file_type;
+type documentsui_root_socket, file_type, coredomain_socket, mlstrustedobject;
+
+init_daemon_domain(documentsui_root)
+
+typeattribute documentsui_root mlstrustedsubject;
+
+# The helper exists specifically to bypass DAC/SELinux restrictions for the
+# system root browser, so it runs permissive like the su domain.
+permissive documentsui_root;
+
+# The control socket is created by init (see documentsui_root_daemon.rc).
+# Allow DocumentsUI (a platform_app) to connect to the helper socket.
+unix_socket_connect(platform_app, documentsui_root, documentsui_root)

@@ -717,6 +717,7 @@ precompiled_se_policy_binary {
     ],
     permissive_domains_on_user_builds: [
         "backuptool",
+        "documentsui_root",
         "su",
     ],
 }

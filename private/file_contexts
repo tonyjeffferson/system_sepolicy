@@ -972,3 +972,5 @@
 #############################
 # For overlays
 /second_stage_resources/overlay_remounter u:object_r:overlay_remounter_exec:s0
+/system/bin/documentsui_root_daemon	u:object_r:documentsui_root_exec:s0
+/dev/socket/documentsui_root	u:object_r:documentsui_root_socket:s0
